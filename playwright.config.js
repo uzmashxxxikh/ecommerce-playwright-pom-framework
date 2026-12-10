@@ -8,6 +8,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const config = ({
   testDir: './tests',
+  workers: 1,
   retries: 1,
   timeout: 31000,
   expect:

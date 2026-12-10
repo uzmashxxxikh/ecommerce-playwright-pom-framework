@@ -16,7 +16,7 @@ class HomePage {
   }
 
   async goto() {
-    await this.page.goto('https://cloudberrystore.services/');
+    await this.page.goto('https://www.cloudberrystore.services/');
   }
 
   async openMyAccount() {

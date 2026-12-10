@@ -28,12 +28,18 @@ class CheckoutPage {
 
   async continueShipping() {
     await this.shippingMethodsButton.click();
-    await this.continueButton.click();
+    const dialog = this.page.getByRole('dialog');
+    await dialog.waitFor({ state: 'visible' });
+    await dialog.getByRole('button', { name: 'Continue' }).click();
+    await dialog.waitFor({ state: 'hidden' });
   }
 
   async continuePayment() {
     await this.paymentMethodsButton.click();
-    await this.continueButton.click();
+    const dialog = this.page.getByRole('dialog');
+    await dialog.waitFor({ state: 'visible' });
+    await dialog.getByRole('button', { name: 'Continue' }).click();
+    await dialog.waitFor({ state: 'hidden' });
   }
 
   async confirmOrder() {
